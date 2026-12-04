@@ -18,6 +18,21 @@ Referência dos atalhos personalizados desta configuração.
 | N | `<leader>q` | Fechar janela atual |
 | N | `<leader>pv` | Abrir explorador padrão (`netrw`) |
 
+## Janelas
+
+| Modo | Atalho | Ação |
+|---|---|---|
+| N | `<C-h>` / `<C-Left>` | Ir para a janela da esquerda |
+| N | `<C-j>` / `<C-Down>` | Ir para a janela de baixo |
+| N | `<C-k>` / `<C-Up>` | Ir para a janela de cima |
+| N | `<C-l>` / `<C-Right>` | Ir para a janela da direita |
+| N | `<C-v>` | Split vertical (lado a lado) |
+| N | `<C-s>` | Split horizontal (em cima e embaixo) |
+
+O modo visual em bloco, que no Vim fica no `<C-v>`, continua disponível pelo `<C-q>`.
+
+Os atalhos padrão do Vim continuam funcionando: `<C-w>c` (fechar janela), `<C-w>o` (fechar as outras) e `<C-w>=` (igualar tamanhos).
+
 ## Telescope
 
 | Modo | Atalho | Ação |

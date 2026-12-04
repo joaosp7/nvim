@@ -7,3 +7,24 @@ vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Bus
 vim.keymap.set("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Buscar texto" })
 vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Listar buffers" })
 vim.keymap.set("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "Buscar ajuda" })
+
+-- Navegação entre janelas: Ctrl + h/j/k/l ou Ctrl + setas
+local window_nav = {
+  { "h", "Left", "esquerda" },
+  { "j", "Down", "baixo" },
+  { "k", "Up", "cima" },
+  { "l", "Right", "direita" },
+}
+
+for _, nav in ipairs(window_nav) do
+  local opts = { desc = "Ir para a janela da " .. nav[3] }
+  if nav[3] == "baixo" or nav[3] == "cima" then
+    opts.desc = "Ir para a janela de " .. nav[3]
+  end
+  vim.keymap.set("n", "<C-" .. nav[1] .. ">", "<C-w>" .. nav[1], opts)
+  vim.keymap.set("n", "<C-" .. nav[2] .. ">", "<C-w>" .. nav[1], opts)
+end
+
+-- Criar janelas (o visual em bloco, antes no Ctrl+v, continua no Ctrl+q)
+vim.keymap.set("n", "<C-v>", "<cmd>vsplit<cr>", { desc = "Split vertical" })
+vim.keymap.set("n", "<C-s>", "<cmd>split<cr>", { desc = "Split horizontal" })
