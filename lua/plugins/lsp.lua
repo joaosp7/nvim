@@ -89,8 +89,12 @@ return {
         },
       }
 
+      local statusline = require("core.statusline")
+
       for name, config in pairs(servers) do
         config.capabilities = capabilities
+        config.on_exit = statusline.on_exit(name)
+        statusline.register(name)
         vim.lsp.config(name, config)
         vim.lsp.enable(name)
       end

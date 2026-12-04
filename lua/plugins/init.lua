@@ -23,4 +23,7 @@ require("lazy").setup({
   { import = "plugins.terminal" },
   { import = "plugins.auto-save" },
   { import = "plugins.git" },
+}, {
+  checker = { enabled = true, notify = false },
+  change_detection = { notify = false },
 })
