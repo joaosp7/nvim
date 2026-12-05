@@ -1,5 +1,11 @@
 vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Salvar arquivo" })
 vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { desc = "Fechar janela" })
+vim.keymap.set("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Sair do Neovim (fecha tudo)" })
+
+-- ":qq" vira ":qa" (só quando é o comando inteiro, para não afetar outros textos)
+vim.keymap.set("ca", "qq", function()
+  return (vim.fn.getcmdtype() == ":" and vim.fn.getcmdline() == "qq") and "qa" or "qq"
+end, { expr = true, desc = "Sair do Neovim (fecha tudo)" })
 
 vim.keymap.set("n", "<leader>pv", "<cmd>Explore<cr>", { desc = "Explorar arquivos" })
 

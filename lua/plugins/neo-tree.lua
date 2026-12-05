@@ -12,6 +12,7 @@ return {
 
     -- Configuração do Neo-tree para mostrar arquivos ocultos
     require("neo-tree").setup({
+      close_if_last_window = true, -- fecha o Neo-tree se ele for a última janela aberta (o :q sai direto)
       filesystem = {
         filtered_items = {
           visible = true,          -- Garante que os itens filtrados fiquem visíveis por padrão
