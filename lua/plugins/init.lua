@@ -24,6 +24,7 @@ require("lazy").setup({
   { import = "plugins.auto-save" },
   { import = "plugins.git" },
   { import = "plugins.autopairs" },
+  { import = "plugins.markdown" },
 }, {
   checker = { enabled = true, notify = false },
   change_detection = { notify = false },
