@@ -21,3 +21,6 @@ vim.opt.splitbelow = true
 vim.opt.mouse = "a"
 vim.opt.signcolumn = "yes"
 vim.opt.updatetime = 250
+
+-- Permite passar para a linha anterior/próxima ao chegar no começo/fim da linha
+vim.opt.whichwrap:append("<,>,[,],h,l")
